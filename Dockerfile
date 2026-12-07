@@ -1,7 +1,7 @@
 # docker build . -t tacchaind:latest
 # docker run --rm -it tacchaind:latest tacchaind --help
 
-FROM golang:1.23.8-alpine3.21 AS go-builder
+FROM golang:1.25.6-alpine3.22 AS go-builder
 
 RUN apk add --no-cache \
     ca-certificates \
@@ -17,7 +17,7 @@ RUN LEDGER_ENABLED=true make build
 
 
 # --------------------------------------------------------
-FROM alpine:3.21
+FROM alpine:3.22
 
 RUN apk upgrade --no-cache && \
     apk add --no-cache \
